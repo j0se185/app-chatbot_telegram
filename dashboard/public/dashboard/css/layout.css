@@ -1,0 +1,9 @@
+.card-detalle{
+  display: flex;
+  flex-direction: column;
+}
+
+.tabla-footer{
+  position: sticky;
+  bottom: 0;
+}

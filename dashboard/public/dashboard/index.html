@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard de Citas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+
+  <script src="/vendor/dayjs/dayjs.min.js"></script>
+  <script src="/vendor/dayjs/locale/es.js"></script>
+
+ <link rel="stylesheet" href="./css/base.css">
+<link rel="stylesheet" href="./css/filtros.css">
+<link rel="stylesheet" href="./css/kpis.css">
+<link rel="stylesheet" href="./css/tabla.css">
+<link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+    <div class="container-fluid">
+      <span class="navbar-brand fw-semibold">SEGUIMIENTO DE NOTIFICACIONES</span>
+    </div>
+  </nav>
+<main class="container-fluid py-3">
+
+  <!-- 🔹 TABS (SOLO UNO) -->
+  <ul class="nav nav-tabs mb-3" id="dashboardTabs">
+    <li class="nav-item">
+      <button class="nav-link active" type="button" data-tab="seguimiento">
+        Seguimiento de notificaciones
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" type="button" data-tab="cobertura">
+        Cobertura Telegram
+      </button>
+    </li>
+  </ul>
+
+<div id="tabSeguimiento">
+
+    <section class="card shadow-sm mb-3 sticky-filtros">
+      <div class="card-body">
+        <div id="filtrosForm" class="filtros-layout">
+          <!-- FILA 1: BOTONES -->
+          <div class="row g-2 align-items-end filtros-fila-acciones">
+            <div class="col-12">
+        <div class="acciones-superiores">
+  <button type="button" id="btnAplicar" class="btn btn-accent btn-buscar-top">
+    Buscar
+  </button>
+
+  <button
+    type="button"
+    id="btnLimpiar"
+    class="btn btn-outline-secondary btn-limpiar-top"
+    title="Limpiar filtros"
+    aria-label="Limpiar filtros"
+  >
+    <span class="icono-escoba" aria-hidden="true">🧹</span>
+    <span class="texto-limpiar">Limpiar</span>
+  </button>
+</div>
+            </div>
+          </div>
+
+          <!-- FILA 2: FILTROS -->
+          <div class="row g-2 align-items-end filtros-fila-campos">
+            <div class="col-6 col-md-1">
+              <label class="form-label mb-1">Desde</label>
+              <input type="date" id="f_desde" class="form-control">
+            </div>
+
+            <div class="col-6 col-md-1">
+              <label class="form-label mb-1">Hasta</label>
+              <input type="date" id="f_hasta" class="form-control">
+            </div>
+
+            <div class="col-12 col-md-2">
+              <label class="form-label mb-1">Especialidad</label>
+              <select id="f_especialidad" class="form-select">
+                <option value="">(Todas)</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-2">
+              <label class="form-label mb-1">Médico</label>
+              <input id="f_medico" class="form-control" placeholder="">
+            </div>
+
+<div class="col-12 col-md-2">
+  <label class="form-label mb-1">Estado entrega</label>
+  <select id="f_estado_entrega" class="form-select">
+    <option value="">(Todos)</option>
+    <option>ENVIADO</option>
+    <option>RESPONDIÓ</option>
+    <option>CERRADO</option>
+    <option>ERROR</option>
+  </select>
+</div>
+
+        <div class="col-12 col-md-2">
+  <label class="form-label mb-1">Buscar por:</label>
+  <div class="d-flex gap-2">
+    <input id="f_search" class="form-control" placeholder="Paciente / Documento / Cod. cita">
+    <a id="btnXlsx" class="btn btn-success btn-xlsx-inline" target="_blank">XLSX</a>
+  </div>
+</div>
+
+
+          </div>
+
+          <div id="filtrosActivos" class="filtros-activos"></div>
+        </div>
+
+        <div id="debugBox" class="small text-muted mt-2" style="white-space:pre-wrap;"></div>
+
+        <!-- KPIs -->
+        <div class="row g-2 mt-2 kpi-strip" id="kpiCards">
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="card kpi shadow-sm">
+              <div class="card-body">
+                <div class="kpi-title">No contestó</div>
+                <div id="k_nocontesto" class="kpi-value text-warning">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="card kpi shadow-sm">
+              <div class="card-body">
+                <div class="kpi-title">No asistirá</div>
+                <div id="k_noasistira" class="kpi-value text-danger">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="card kpi shadow-sm">
+              <div class="card-body">
+                <div class="kpi-title">Pendientes</div>
+                <div id="k_pendientes" class="kpi-value text-primary">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="card kpi shadow-sm">
+              <div class="card-body">
+                <div class="kpi-title">Confirmó</div>
+                <div id="k_confirmo" class="kpi-value text-success">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="card kpi shadow-sm">
+              <div class="card-body">
+                <div class="kpi-title">Total citas</div>
+                <div id="k_total" class="kpi-value">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="card shadow-sm" id="bloqueTabla">
+  <div class="card-body card-detalle">
+    <div class="table-scroll">
+      <table class="table table-sm table-hover align-middle table-fixed">
+        <colgroup>
+          <col style="width:6%">
+          <col style="width:8%">
+          <col style="width:6%">
+          <col style="width:10%">
+          <col style="width:10%">
+          <col style="width:12%">
+          <col style="width:12%">
+          <col style="width:7%">
+          <col style="width:8%">
+          <col style="width:7%">
+          <col style="width:10%">
+          <col style="width:10%">
+          <col style="width:8%">
+        </colgroup>
+
+        <thead class="table-light sticky-thead">
+          <tr>
+            <th>cod_cita</th>
+            <th>fecha cita</th>
+            <th>hora</th>
+            <th>especialidad</th>
+            <th>actividad</th>
+            <th>médico</th>
+            <th>paciente</th>
+            <th>documento</th>
+            <th>nro_cel</th>
+            <th>estado</th>
+            <th>fecha envio</th>
+            <th>fecha respuesta</th>
+            <th>respuesta</th>
+          </tr>
+        </thead>
+
+        <tbody id="tbodyDetalle"></tbody>
+      </table>
+
+      <div class="tabla-footer">
+        <div class="tabla-footer-left">
+          <select id="pageSizeSelect" class="form-select form-select-sm">
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="30" selected>30</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+          <span class="tabla-footer-text">elementos por página</span>
+        </div>
+
+        <div class="tabla-footer-center">
+          <span id="pageInfo">Elementos mostrados 0 - 0 de 0</span>
+        </div>
+
+        <div class="tabla-footer-right">
+          <div class="btn-group btn-group-sm" role="group" aria-label="Paginación">
+            <button type="button" id="btnFirstPage" class="btn btn-outline-secondary">«</button>
+            <button type="button" id="btnPrevPage" class="btn btn-outline-secondary">‹</button>
+            <span id="pageNumbers" class="page-numbers"></span>
+            <button type="button" id="btnNextPage" class="btn btn-outline-secondary">›</button>
+            <button type="button" id="btnLastPage" class="btn btn-outline-secondary">»</button>
+          </div>
+        </div>
+      </div>
+ </div>
+  </div>
+</section>
+
+</div> <!-- 👈 ESTE ES EL QUE FALTA (CIERRA tabSeguimiento) -->
+
+<div id="tabCobertura" class="d-none">
+
+<section class="card shadow-sm mt-3" id="bloqueCobertura">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <div>
+        <h5 class="mb-0">Cobertura Telegram</h5>
+        <small class="text-muted">Pacientes con cita que aún no validaron Telegram</small>
+      </div>
+    </div>
+
+    <div class="row g-2 mb-3 kpi-strip" id="kpiCobertura">
+      <div class="col-6 col-md-3">
+        <div class="card kpi shadow-sm kpi-total">
+          <div class="card-body">
+            <div class="kpi-title">Total citas</div>
+            <div id="kc_total" class="kpi-value">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="card kpi shadow-sm kpi-confirmo">
+          <div class="card-body">
+            <div class="kpi-title">Contactables</div>
+            <div id="kc_contactables" class="kpi-value">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="card kpi shadow-sm kpi-no">
+          <div class="card-body">
+            <div class="kpi-title">No contactables</div>
+            <div id="kc_no_contactables" class="kpi-value">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="card kpi shadow-sm kpi-pendientes">
+          <div class="card-body">
+            <div class="kpi-title">% cobertura</div>
+            <div id="kc_pct" class="kpi-value">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-scroll">
+      <table class="table table-sm table-hover align-middle table-fixed">
+        <thead class="table-light">
+          <tr>
+            <th>fecha cita</th>
+            <th>hora</th>
+            <th>especialidad</th>
+            <th>médico</th>
+            <th>paciente</th>
+            <th>documento</th>
+            <th>celular</th>
+            <th>motivo</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyCobertura"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+ <script type="module" src="./app.js"></script>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

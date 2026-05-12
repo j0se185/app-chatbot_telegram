@@ -1,0 +1,93 @@
+/* ===== Sticky superior ===== */
+.sticky-filtros{
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-top-left-radius: .5rem;
+  border-top-right-radius: .5rem;
+}
+
+.sticky-filtros .card-body{
+  padding: 10px 12px;
+}
+
+/* ===== Layout filtros ===== */
+.filtros-layout{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filtros-fila-acciones,
+.filtros-fila-campos{
+  margin-left: 0;
+  margin-right: 0;
+}
+
+#filtrosForm .form-label{
+  font-size: .82rem;
+  font-weight: 500;
+  color: #495057;
+}
+
+#filtrosForm .form-control,
+#filtrosForm .form-select{
+  min-height: 38px;
+}
+
+/* ===== Botones superiores ===== */
+.acciones-superiores{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.btn-buscar-top{
+  min-width: 120px;
+}
+
+.btn-limpiar-top{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  min-width: 110px;
+}
+
+.btn-xlsx-top{
+  min-width: 100px;
+}
+
+.btn-xlsx-inline{
+  min-width: 90px;
+  white-space: nowrap;
+}
+
+.icono-escoba{
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* ===== Chips ===== */
+.filtros-activos{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.filtro-chip{
+  background: #eef3ff;
+  color: #1c5abe;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  border: 1px solid #d6e2ff;
+}
+
+.filtro-chip:hover{
+  background: #dce8ff;
+}

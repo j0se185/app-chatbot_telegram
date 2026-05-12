@@ -1,0 +1,50 @@
+:root{
+  --brand-blue: #07285a;
+  --brand-blue-600: #a33320;
+  --brand-blue-700: #1c5abe;
+  --accent-red: #c62828;
+  --accent-red-600: #b71c1c;
+
+  --nav-height: 56px;
+}
+
+/* ===== Base ===== */
+.navbar.bg-primary{
+  background-color: var(--brand-blue) !important;
+}
+
+.btn-primary{
+  background-color: var(--brand-blue);
+  border-color: var(--brand-blue);
+}
+.btn-primary:hover,
+.btn-primary:focus{
+  background-color: var(--brand-blue-600);
+  border-color: var(--brand-blue-600);
+}
+
+.btn-accent{
+  color: #fff !important;
+  background-color: var(--accent-red);
+  border-color: var(--accent-red);
+}
+.btn-accent:hover,
+.btn-accent:focus,
+.btn-accent:active,
+.btn-accent:active:focus,
+.btn-accent:focus-visible{
+  color: #fff !important;
+  background-color: var(--accent-red-600);
+  border-color: var(--accent-red-600);
+  box-shadow: none;
+}
+.btn-accent:disabled{
+  color: #fff !important;
+  background-color: var(--accent-red);
+  border-color: var(--accent-red);
+  opacity: .65;
+}
+
+body {
+  overflow-y: auto;
+}

@@ -1,0 +1,19 @@
+openapi: 3.0.3
+info:
+  title: Reportes Chatbot API
+  version: 1.0.0
+servers:
+  - url: http://localhost:3600
+paths:
+  /api/ping:
+    get:
+      summary: Ping del servicio
+      responses:
+        '200':
+          description: OK
+  /api/reports/sample:
+    get:
+      summary: Ejemplo de consulta de tablas
+      responses:
+        '200':
+          description: OK
